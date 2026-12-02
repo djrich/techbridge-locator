@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1324">
+  <title>TechBridge | Data Center Explorer</title>
+  <style>
+    :root { color-scheme:dark; --bg:#0b1324; --panel:#121e33; --line:#273852; --text:#edf3ff; --muted:#9aacc6; --cyan:#54d6d0; --green:#72d6a2; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 80% -10%,#173357 0,transparent 42%),var(--bg); color:var(--text); font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .shell { max-width:1180px; margin:auto; padding:30px 28px 56px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:54px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:.02em; }
+    .logo { display:grid; place-items:center; width:38px; height:38px; border:1px solid #2b8290; border-radius:12px; color:var(--cyan); background:#113043; font-size:19px; }
+    .brand small { display:block; color:var(--muted); font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; }
+    .local { color:var(--green); border:1px solid #285c52; border-radius:999px; padding:6px 11px; font-size:12px; }
+    .hero { max-width:750px; margin-bottom:32px; }
+    .eyebrow { color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:10px 0 12px; font-size:clamp(34px,5vw,54px); line-height:1.08; letter-spacing:-.045em; }
+    .intro { margin:0; max-width:680px; color:var(--muted); font-size:16px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0; }
+    .stat,.filters,.card { border:1px solid var(--line); border-radius:15px; background:linear-gradient(145deg,rgba(24,40,64,.96),rgba(16,29,49,.96)); }
+    .stat { padding:17px 19px; } .stat-label { color:var(--muted); font-size:12px; } .stat-value { margin-top:4px; font-size:25px; font-weight:700; }
+    .filters { display:flex; align-items:center; gap:12px; padding:13px; margin-bottom:14px; }
+    input,select { min-height:42px; border:1px solid #324664; border-radius:9px; background:#0d192c; color:var(--text); font:inherit; outline:none; }
+    input { flex:1; min-width:180px; padding:0 13px; } select { padding:0 34px 0 12px; }
+    input:focus,select:focus,button:focus-visible,a:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
+    .count { margin-left:auto; padding:0 8px; color:var(--muted); font-size:12px; white-space:nowrap; }
+    .list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:19px; transition:transform .16s,border-color .16s; } .card:hover { transform:translateY(-2px); border-color:#3b607d; }
+    .card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .city { font-size:20px; font-weight:700; letter-spacing:-.02em; } .market { margin-top:2px; color:var(--muted); }
+    .region-tag { border:1px solid #344b69; border-radius:999px; padding:4px 9px; color:#c3d5ef; font-size:11px; white-space:nowrap; }
+    .metrics { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:17px; padding-top:15px; border-top:1px solid var(--line); }
+    .detail-label { color:var(--muted); font-size:11px; } .detail-value { margin-top:3px; font-weight:650; }
+    .card-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px; }
+    .provider { color:#91a8c7; font-size:12px; }
+    button { border:1px solid #35556c; border-radius:8px; background:#122b3a; color:var(--cyan); padding:8px 11px; font:inherit; font-size:12px; font-weight:650; cursor:pointer; }
+    button:hover { background:#17394a; }
+    .expanded { margin-top:16px; padding:14px; border:1px solid #2c405d; border-radius:10px; background:#0c192b; }
+    .expanded p { margin:0 0 10px; color:var(--muted); font-size:13px; }
+    .expanded a { color:var(--cyan); font-size:13px; }
+    .note { margin:19px 2px; color:#8294ae; font-size:12px; }
+    .empty { grid-column:1/-1; padding:30px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:15px; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--line); color:#7e91ad; font-size:12px; }
+    @media(max-width:700px) { .shell{padding:22px 16px 40px} header{margin-bottom:38px}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:21px}.list{grid-template-columns:1fr}.filters{flex-wrap:wrap}.count{margin-left:0} }
+    @media(max-width:420px) { .stats{grid-template-columns:1fr}.filters input{flex-basis:100%} select{flex:1} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="logo" aria-hidden="true">↗</div><div>TechBridge<small>Infrastructure explorer</small></div></div>
+      <div class="local" id="service-status">● Public market snapshot</div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">United States · 15 metros</div>
+      <h1>Find the right place to connect.</h1>
+      <p class="intro">Explore Digital Realty’s published U.S. market footprint by metro, facility count, floor area, and ecosystem size.</p>
+    </section>
+    <section class="stats" aria-label="Filtered market summary">
+      <div class="stat"><div class="stat-label">Markets shown</div><div class="stat-value" id="market-total">—</div></div>
+      <div class="stat"><div class="stat-label">Facilities represented</div><div class="stat-value" id="facility-total">—</div></div>
+      <div class="stat"><div class="stat-label">Listed floor area</div><div class="stat-value" id="area-total">—</div></div>
+    </section>
+    <section class="filters" aria-label="Filter locations">
+      <input id="search" type="search" placeholder="Search metro, state, or region" aria-label="Search markets">
+      <select id="region" aria-label="Filter by region"><option>All regions</option></select>
+      <span class="count" id="result-count" aria-live="polite"></span>
+    </section>
+    <div class="list" id="locations" aria-live="polite"></div>
+    <p class="note">Market-level figures are from the provider’s public locations page. They describe the listed footprint, not real-time capacity, pricing, power availability, or service commitments. Verify current details with the provider.</p>
+    <footer>TechBridge · Local development preview · Market snapshot with provider source links</footer>
+  </main>
+  <script>
+    const search = document.querySelector('#search');
+    const region = document.querySelector('#region');
+    const list = document.querySelector('#locations');
+    const sourceUrl = 'https://www.digitalrealty.com/data-centers/americas';
+    const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    // Same published market snapshot as the API, so the page remains usable when opened as a local file.
+    const offlineMarkets = [
+      { city:'Atlanta', state:'Georgia', region:'Southeast', facilityCount:2, squareFeet:154000, networkProviders:'225+', customers:'300+', sourceUrl },
+      { city:'Austin', state:'Texas', region:'South Central', facilityCount:1, squareFeet:85500, networkProviders:'10+', customers:'15+', sourceUrl },
+      { city:'Boston', state:'Massachusetts', region:'Northeast', facilityCount:1, squareFeet:281000, networkProviders:'40+', customers:'75+', sourceUrl },
+      { city:'Charlotte', state:'North Carolina', region:'Southeast', facilityCount:1, squareFeet:29000, networkProviders:'25+', customers:'35+', sourceUrl },
+      { city:'Chicago', state:'Illinois', region:'Midwest', facilityCount:9, squareFeet:2921500, networkProviders:'155+', customers:'260+', sourceUrl },
+      { city:'Dallas', state:'Texas', region:'South Central', facilityCount:12, squareFeet:2678500, networkProviders:'140+', customers:'240+', sourceUrl },
+      { city:'Houston', state:'Texas', region:'South Central', facilityCount:1, squareFeet:205500, networkProviders:'25+', customers:'35+', sourceUrl },
+      { city:'Los Angeles', state:'California', region:'West', facilityCount:4, squareFeet:814500, networkProviders:'80+', customers:'115+', sourceUrl },
+      { city:'Miami', state:'Florida', region:'Southeast', facilityCount:1, squareFeet:150000, networkProviders:'45+', customers:'60+', sourceUrl },
+      { city:'New York', state:'New York', region:'Northeast', facilityCount:7, squareFeet:1335500, networkProviders:'335+', customers:'550+', sourceUrl },
+      { city:'Northern Virginia', state:'Virginia', region:'East', facilityCount:15, squareFeet:4972500, networkProviders:'130+', customers:'200+', sourceUrl },
+      { city:'Phoenix', state:'Arizona', region:'Southwest', facilityCount:2, squareFeet:783000, networkProviders:'65+', customers:'130+', sourceUrl },
+      { city:'Portland (Hillsboro)', state:'Oregon', region:'Pacific Northwest', facilityCount:2, squareFeet:594000, networkProviders:'30+', customers:'40+', sourceUrl },
+      { city:'Seattle', state:'Washington', region:'Pacific Northwest', facilityCount:1, squareFeet:412500, networkProviders:'150+', customers:'195+', sourceUrl },
+      { city:'Silicon Valley', state:'California', region:'West', facilityCount:15, squareFeet:2388500, networkProviders:'190+', customers:'315+', sourceUrl }
+    ];
+    const number = value => Number(value).toLocaleString('en-US');
+    const area = value => `${(value / 1000000).toLocaleString('en-US', { maximumFractionDigits:1 })}M sq ft`;
+    // Static hosts use the embedded snapshot; only the local development server has the API.
+    let apiAvailable = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+
+    async function getMarkets(searchTerm, regionName) {
+      if (apiAvailable) {
+        try {
+          const params = new URLSearchParams();
+          if (searchTerm) params.set('search', searchTerm);
+          if (regionName && regionName !== 'All regions') params.set('region', regionName);
+          const response = await fetch(`/api/locations?${params}`);
+          if (!response.ok) throw new Error('Market service returned an error.');
+          return await response.json();
+        } catch {
+          apiAvailable = false;
+          document.querySelector('#service-status').textContent = '● Offline market snapshot';
+        }
+      }
+
+      const term = (searchTerm || '').toLocaleLowerCase();
+      return offlineMarkets.filter(market => {
+        const matchesSearch = !term || [market.city, market.state, market.region].some(value => value.toLocaleLowerCase().includes(term));
+        const matchesRegion = !regionName || regionName === 'All regions' || market.region.toLocaleLowerCase() === regionName.toLocaleLowerCase();
+        return matchesSearch && matchesRegion;
+      });
+    }
+
+    async function refresh() {
+      const rows = await getMarkets(search.value.trim(), region.value);
+      list.innerHTML = rows.length ? rows.map((market, index) => `
+        <article class="card">
+          <div class="card-top"><div><div class="city">${esc(market.city)}</div><div class="market">${esc(market.state)} · ${market.facilityCount} ${market.facilityCount === 1 ? 'facility' : 'facilities'}</div></div><span class="region-tag">${esc(market.region)}</span></div>
+          <div class="metrics">
+            <div><div class="detail-label">Listed floor area</div><div class="detail-value">${number(market.squareFeet)} sq ft</div></div>
+            <div><div class="detail-label">Network providers</div><div class="detail-value">${esc(market.networkProviders)}</div></div>
+          </div>
+          <div class="card-actions"><span class="provider">Digital Realty · market-level data</span><button type="button" data-detail="${index}" aria-expanded="false">View details</button></div>
+          <section class="expanded" data-panel="${index}" hidden><p>${esc(market.customers)} connected customers are listed for this market. Figures reflect the provider’s published market profile and are not live availability.</p><a href="${esc(market.sourceUrl || sourceUrl)}" target="_blank" rel="noopener noreferrer">Open provider market source ↗</a></section>
+        </article>`).join('') : '<div class="empty">No markets match those filters.</div>';
+      document.querySelector('#result-count').textContent = `${rows.length} ${rows.length === 1 ? 'market' : 'markets'}`;
+      document.querySelector('#market-total').textContent = rows.length;
+      document.querySelector('#facility-total').textContent = number(rows.reduce((sum, market) => sum + market.facilityCount, 0));
+      document.querySelector('#area-total').textContent = area(rows.reduce((sum, market) => sum + market.squareFeet, 0));
+    }
+
+    async function initialize() {
+      const rows = await getMarkets('', 'All regions');
+      for (const value of [...new Set(rows.map(market => market.region))].sort()) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value;
+        region.append(option);
+      }
+      await refresh();
+    }
+
+    list.addEventListener('click', event => {
+      const button = event.target.closest('button[data-detail]');
+      if (!button) return;
+      const panel = list.querySelector(`[data-panel="${button.dataset.detail}"]`);
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      button.textContent = expanded ? 'View details' : 'Hide details';
+      panel.hidden = expanded;
+    });
+    search.addEventListener('input', refresh);
+    region.addEventListener('change', refresh);
+    initialize().catch(() => { list.innerHTML = '<div class="empty">Could not load markets. Refresh the page to try again.</div>'; });
+  </script>
+</body>
+</html>
