@@ -24,7 +24,7 @@
     .logo { display:grid; place-items:center; width:42px; height:42px; border:1px solid #2b8290; border-radius:13px; color:var(--cyan); background:#113043; font-size:20px; }
     .brand small { display:block; color:var(--muted); font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; }
     a { color:var(--cyan); }
-    a:focus-visible,button:focus-visible,textarea:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
     .top-link { padding:8px 12px; border:1px solid #35556c; border-radius:9px; text-decoration:none; font-size:13px; }
     .hero { max-width:780px; margin-bottom:44px; }
     .eyebrow { color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
@@ -42,7 +42,11 @@
     .step::before { content:counter(steps); position:absolute; left:18px; top:17px; display:grid; place-items:center; width:27px; height:27px; border-radius:50%; color:var(--cyan); background:#113043; font-weight:700; }
     .step p { margin:0; color:var(--muted); font-size:14px; }
     .request { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; padding:24px; margin-top:18px; }
-    textarea { width:100%; min-height:132px; margin-top:12px; padding:12px; border:1px solid #324664; border-radius:9px; background:#0d192c; color:var(--text); font:inherit; resize:vertical; }
+    .field { display:grid; gap:6px; margin-top:14px; }
+    .field label { color:var(--text); font-size:14px; font-weight:650; }
+    input,textarea { width:100%; padding:12px; border:1px solid #324664; border-radius:9px; background:#0d192c; color:var(--text); font:inherit; }
+    input { min-height:46px; }
+    textarea { min-height:132px; resize:vertical; }
     button { margin-top:12px; border:1px solid #35556c; border-radius:9px; background:#122b3a; color:var(--cyan); padding:10px 14px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
     button:hover { background:#17394a; }
     .status { min-height:1.5em; color:var(--green); font-size:13px; }
@@ -52,7 +56,7 @@
     .privacy { margin-top:14px; color:var(--muted); font-size:13px; }
     footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:#8496af; font-size:12px; }
     @media(max-width:720px) { .shell{padding:22px 16px 40px} header{margin-bottom:52px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.request{grid-template-columns:1fr} }
-  /* Friendly visual refresh */ :root { color-scheme:light; --bg:#f4f8f6; --panel:#fff; --line:#dce7e3; --text:#172c45; --muted:#5e7082; --cyan:#087d78; --green:#16885c; } body { background:radial-gradient(ellipse at 80% 0,#e0f3ed 0,transparent 35%),var(--bg); color:var(--text); } .shell { max-width:1120px; } header { position:relative; z-index:2; margin-bottom:34px; padding:14px 19px; border:1px solid rgba(16,35,61,.08); border-radius:17px; background:#fff; box-shadow:0 8px 25px rgba(16,35,61,.055); } .logo { color:#b9f168; border-color:#246d6d; background:#123a4d; } .brand small { color:#6a7b8c; } a { color:var(--cyan); } .top-link { padding:10px 15px; border:0; border-radius:999px; color:#fff; background:#133650; font-weight:700; } header .install-button { margin-top:0; } .top-link:hover { background:#1c4d65; } .hero { position:relative; isolation:isolate; overflow:hidden; max-width:none; min-height:330px; margin-bottom:62px; padding:54px clamp(28px,7vw,78px); border-radius:26px; background:radial-gradient(ellipse at 82% 50%,rgba(31,125,123,.42),transparent 35%),linear-gradient(120deg,#10233d,#173e56); box-shadow:0 22px 48px rgba(16,35,61,.16); } .hero::after { position:absolute; z-index:-1; top:-120px; right:-80px; width:380px; height:380px; border:1px solid rgba(186,241,213,.22); border-radius:50%; box-shadow:0 0 0 35px rgba(186,241,213,.045),0 0 0 75px rgba(186,241,213,.025); content:""; } .eyebrow { color:#d5f66a; } h1 { max-width:710px; color:#fff; font-size:clamp(40px,6vw,68px); } .intro { max-width:680px; color:#d3e0e9; } h2 { color:#142f49; font-size:clamp(26px,3.4vw,34px); } h3 { color:#142f49; } .section { margin-top:58px; } .section-intro,.card p { color:#607386; } .grid { gap:17px; } .card { position:relative; min-height:175px; padding:23px; border-color:#e1eae6; border-radius:18px; background:#fff; box-shadow:0 8px 22px rgba(16,35,61,.045); transition:transform .18s,box-shadow .18s; } .card:hover { transform:translateY(-4px); box-shadow:0 17px 34px rgba(16,35,61,.10); } .card h3 { margin-top:20px; } .grid { counter-reset:offer; } .card { counter-increment:offer; } .card::before { position:absolute; top:18px; left:22px; color:#087d78; font-size:10px; font-weight:850; letter-spacing:.12em; content:"0" counter(offer) " / SUPPORT"; } .steps { gap:14px; } .step { padding:20px 20px 20px 62px; border-color:#dce7e3; border-radius:17px; background:rgba(255,255,255,.84); } .step::before { top:19px; left:18px; width:31px; height:31px; border-radius:11px; color:#17324c; background:#d5f66a; font-size:12px; } .step p { color:#607386; } .request { border-color:#d3e8dd; border-radius:22px; background:linear-gradient(135deg,#e4f5ec,#edf5f7); } .request label,.request label strong { color:#17324c; } textarea { border-color:#d8e4e0; border-radius:12px; background:#fff; color:#172c45; } textarea::placeholder { color:#8291a0; } button { border:0; border-radius:999px; background:#d5f66a; color:#17324c; padding:12px 18px; box-shadow:0 6px 16px rgba(90,120,24,.12); } button:hover { background:#c6ec51; } .contact { border-color:#e0e9e5; border-radius:13px; background:#fff; } .contact-label,.privacy { color:#607386; } .email { color:#087d78; } footer { color:#738394; border-color:#dce7e3; } @media(max-width:720px) { header { margin-bottom:24px; padding:12px 14px; } .hero { min-height:0; padding:36px 24px; border-radius:21px; } .hero::after { top:-90px; right:-220px; } .grid { gap:12px; } .card { min-height:0; } .card h3 { margin-top:18px; } .section { margin-top:46px; } .request { padding:19px; } } </style>
+  /* Friendly visual refresh */ :root { color-scheme:light; --bg:#f4f8f6; --panel:#fff; --line:#dce7e3; --text:#172c45; --muted:#5e7082; --cyan:#087d78; --green:#16885c; } body { background:radial-gradient(ellipse at 80% 0,#e0f3ed 0,transparent 35%),var(--bg); color:var(--text); } .shell { max-width:1120px; } header { position:relative; z-index:2; margin-bottom:34px; padding:14px 19px; border:1px solid rgba(16,35,61,.08); border-radius:17px; background:#fff; box-shadow:0 8px 25px rgba(16,35,61,.055); } .logo { color:#b9f168; border-color:#246d6d; background:#123a4d; } .brand small { color:#6a7b8c; } a { color:var(--cyan); } .top-link { padding:10px 15px; border:0; border-radius:999px; color:#fff; background:#133650; font-weight:700; } header .install-button { margin-top:0; } .top-link:hover { background:#1c4d65; } .hero { position:relative; isolation:isolate; overflow:hidden; max-width:none; min-height:330px; margin-bottom:62px; padding:54px clamp(28px,7vw,78px); border-radius:26px; background:radial-gradient(ellipse at 82% 50%,rgba(31,125,123,.42),transparent 35%),linear-gradient(120deg,#10233d,#173e56); box-shadow:0 22px 48px rgba(16,35,61,.16); } .hero::after { position:absolute; z-index:-1; top:-120px; right:-80px; width:380px; height:380px; border:1px solid rgba(186,241,213,.22); border-radius:50%; box-shadow:0 0 0 35px rgba(186,241,213,.045),0 0 0 75px rgba(186,241,213,.025); content:""; } .eyebrow { color:#d5f66a; } h1 { max-width:710px; color:#fff; font-size:clamp(40px,6vw,68px); } .intro { max-width:680px; color:#d3e0e9; } h2 { color:#142f49; font-size:clamp(26px,3.4vw,34px); } h3 { color:#142f49; } .section { margin-top:58px; } .section-intro,.card p { color:#607386; } .grid { gap:17px; } .card { position:relative; min-height:175px; padding:23px; border-color:#e1eae6; border-radius:18px; background:#fff; box-shadow:0 8px 22px rgba(16,35,61,.045); transition:transform .18s,box-shadow .18s; } .card:hover { transform:translateY(-4px); box-shadow:0 17px 34px rgba(16,35,61,.10); } .card h3 { margin-top:20px; } .grid { counter-reset:offer; } .card { counter-increment:offer; } .card::before { position:absolute; top:18px; left:22px; color:#087d78; font-size:10px; font-weight:850; letter-spacing:.12em; content:"0" counter(offer) " / SUPPORT"; } .steps { gap:14px; } .step { padding:20px 20px 20px 62px; border-color:#dce7e3; border-radius:17px; background:rgba(255,255,255,.84); } .step::before { top:19px; left:18px; width:31px; height:31px; border-radius:11px; color:#17324c; background:#d5f66a; font-size:12px; } .step p { color:#607386; } .request { border-color:#d3e8dd; border-radius:22px; background:linear-gradient(135deg,#e4f5ec,#edf5f7); } .request label,.request label strong { color:#17324c; } input,textarea { border-color:#d8e4e0; border-radius:12px; background:#fff; color:#172c45; } input::placeholder,textarea::placeholder { color:#8291a0; } button { border:0; border-radius:999px; background:#d5f66a; color:#17324c; padding:12px 18px; box-shadow:0 6px 16px rgba(90,120,24,.12); } button:hover { background:#c6ec51; } .contact { border-color:#e0e9e5; border-radius:13px; background:#fff; } .contact-label,.privacy { color:#607386; } .email { color:#087d78; } footer { color:#738394; border-color:#dce7e3; } @media(max-width:720px) { header { margin-bottom:24px; padding:12px 14px; } .hero { min-height:0; padding:36px 24px; border-radius:21px; } .hero::after { top:-90px; right:-220px; } .grid { gap:12px; } .card { min-height:0; } .card h3 { margin-top:18px; } .section { margin-top:46px; } .request { padding:19px; } } </style>
 </head>
 <body>
   <main class="shell">
@@ -90,11 +94,23 @@
 
     <section class="section" aria-labelledby="request-title">
       <h2 id="request-title">Request help</h2>
-      <p class="section-intro">Write a short description to prepare an email to TechBridge.</p>
+      <p class="section-intro">Share a few details so TechBridge can follow up and suggest next steps.</p>
       <div class="request">
         <form id="help-form">
-          <label for="help-issue"><strong>What do you need help with?</strong></label>
-          <textarea id="help-issue" maxlength="500" placeholder="Briefly describe the problem. Don’t include passwords or sign-in codes." required></textarea>
+          <div class="field">
+            <label for="help-name">Your name</label>
+            <input id="help-name" name="name" autocomplete="name" maxlength="100" placeholder="Name" required>
+          </div>
+          <div class="field">
+            <label for="help-email">Your email</label>
+            <input id="help-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="help-issue">What do you need help with?</label>            <textarea id="help-issue" name="issue" maxlength="500" placeholder="Briefly describe the problem. Don’t include passwords or sign-in codes." required></textarea>
+          </div>          <div class="field">
+            <label for="help-availability">When are you available?</label>
+            <input id="help-availability" name="availability" maxlength="120" placeholder="For example, weekday evenings">
+          </div>
           <button type="submit">Email TechBridge</button>
           <div class="status" id="request-status" role="status" aria-live="polite"></div>
         </form>
@@ -103,9 +119,18 @@
             <div class="contact-label">TechBridge support email</div>
             <a class="email" href="mailto:holtdiagnostics@gmail.com">holtdiagnostics@gmail.com</a>
           </div>
-          <p class="privacy">This page opens a draft in your email app. It does not send or store your request. Review the message before sending. Only open QuickSupport for a session you arranged with someone you trust. Never share its connection details publicly, and end the session when help is finished.</p>
+          <p class="privacy">This page only prepares an email draft and does not send or store your request. Review and send the draft from your email app. TechBridge can confirm receipt only after you send it. Only open QuickSupport for a session you arranged with someone you trust. Never share its connection details publicly, and end the session when help is finished.</p>
           <p><a href="https://www.teamviewer.com/en-us/solutions/use-cases/quicksupport/" target="_blank" rel="noopener noreferrer">Get TeamViewer QuickSupport ↗</a></p>
         </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <div class="grid">
+        <article class="card"><h3>What happens after I send a request?</h3><p>TechBridge reviews the email and replies with suggested next steps. A remote session is arranged only if it would help and you agree.</p></article>
+        <article class="card"><h3>Should I include passwords or codes?</h3><p>No. Never include passwords, sign-in codes, payment details, or other sensitive information in your request.</p></article>
+        <article class="card"><h3>What if my email app doesn’t open?</h3><p>Send a message directly to <a href="mailto:holtdiagnostics@gmail.com">holtdiagnostics@gmail.com</a> with your name, reply email, problem, and availability.</p></article>
       </div>
     </section>
 
@@ -114,7 +139,10 @@
   <script>
     document.querySelector('#help-form').addEventListener('submit', event => {
       event.preventDefault();
+      const name = document.querySelector('#help-name').value.trim();
+      const email = document.querySelector('#help-email').value.trim();
       const issue = document.querySelector('#help-issue').value.trim();
+      const availability = document.querySelector('#help-availability').value.trim();
       const status = document.querySelector('#request-status');
       if (!issue) {
         status.textContent = 'Add a short description first.';
@@ -122,9 +150,9 @@
         return;
       }
       const subject = 'TechBridge support request';
-      const body = `Hi, I need help with:\n${issue}\n\nCould you let me know the next steps?`;
+      const body = ['Hi TechBridge,', '', 'My name: ' + name, 'My email: ' + email, '', 'I need help with:', issue, '', 'My availability: ' + (availability || 'Not specified'), '', 'Could you let me know the next steps?'].join(String.fromCharCode(10));
       window.location.href = `mailto:holtdiagnostics@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Review the draft in your email app before sending.';
+      status.textContent = 'Your email app should open with a draft. Review it and send it to submit your request.';
     });
   </script>
   <script>
