@@ -3,7 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1324">
+  <meta name="theme-color" content="#123a4d">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/techbridge.svg" type="image/svg+xml">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+      });
+    }
+      </script>
   <title>TechBridge | Remote PC Support</title>
   <style>
     :root { color-scheme:dark; --bg:#0b1324; --panel:#121e33; --line:#273852; --text:#edf3ff; --muted:#a4b3c9; --cyan:#54d6d0; --green:#72d6a2; }
