@@ -56,7 +56,6 @@
     .request-fields textarea { min-height:82px; resize:vertical; border:1px solid #324664; border-radius:9px; background:#0d192c; color:var(--text); font:inherit; }
     .help-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px; }
     .help-status { min-height:1.5em; color:var(--green); font-size:12px; }
-    .request-fallback { width:100%; min-height:100px; margin-top:10px; padding:10px; border:1px solid #324664; border-radius:9px; background:#0d192c; color:var(--text); font:inherit; }
     .empty { grid-column:1/-1; padding:30px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:15px; }
     footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--line); color:#7e91ad; font-size:12px; }
     @media(max-width:700px) { .shell{padding:22px 16px 40px} header{margin-bottom:38px}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:21px}.list{grid-template-columns:1fr}.filters{flex-wrap:wrap}.count{margin-left:0}.help-grid{grid-template-columns:1fr} }
@@ -92,13 +91,12 @@
       <p class="help-intro">Prepare a short request to send to someone you trust, then use Microsoft Quick Assist if you both agree to a remote session.</p>
       <div class="help-grid">
         <div class="help-card">
-          <h3>Prepare a help request</h3>
-          <p>Describe the problem, then copy the message and send it to someone you trust. TechBridge does not receive or store it.</p>
+          <h3>Email a help request</h3>
+          <p>Write a short description and open an email draft to holtdiagnostics@gmail.com. Review it in your email app and choose whether to send. TechBridge does not store it.</p>
           <div class="request-fields">
             <textarea id="help-issue" maxlength="500" placeholder="What do you need help with? Don’t include passwords or sign-in codes." aria-label="Describe the issue"></textarea>
           </div>
-          <div class="help-actions"><button id="copy-request" type="button">Copy message</button><span class="help-status" id="request-status" role="status" aria-live="polite"></span></div>
-          <textarea id="request-fallback" class="request-fallback" aria-label="Prepared help request" readonly hidden></textarea>
+          <div class="help-actions"><button id="email-request" type="button">Email TechBridge</button><span class="help-status" id="request-status" role="status" aria-live="polite"></span></div>
         </div>
         <div class="help-card">
           <h3>Connect with Quick Assist</h3>
@@ -206,26 +204,17 @@
     });
     search.addEventListener('input', refresh);
     region.addEventListener('change', refresh);
-    document.querySelector('#copy-request').addEventListener('click', async () => {
+    document.querySelector('#email-request').addEventListener('click', () => {
       const issue = document.querySelector('#help-issue').value.trim();
       if (!issue) {
         document.querySelector('#request-status').textContent = 'Describe the problem first.';
         document.querySelector('#help-issue').focus();
         return;
       }
-      const request = `Hi, I could use help with: ${issue}\nCould we connect using Quick Assist?`;
-      const status = document.querySelector('#request-status');
-      try {
-        await navigator.clipboard.writeText(request);
-        status.textContent = 'Copied. Paste it into a message to your helper.';
-      } catch {
-        const fallback = document.querySelector('#request-fallback');
-        fallback.value = request;
-        fallback.hidden = false;
-        fallback.focus();
-        fallback.select();
-        status.textContent = 'Clipboard unavailable. The request is ready below to select and copy.';
-      }
+      const subject = 'TechBridge help request';
+      const body = `Hi, I could use help with: ${issue}\nCould we connect using Quick Assist?`;
+      window.location.href = `mailto:holtdiagnostics@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.querySelector('#request-status').textContent = 'Review the draft in your email app before sending.';
     });
     initialize().catch(() => { list.innerHTML = '<div class="empty">Could not load markets. Refresh the page to try again.</div>'; });
   </script>
