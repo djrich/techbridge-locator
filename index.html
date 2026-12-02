@@ -93,12 +93,11 @@
       <div class="help-grid">
         <div class="help-card">
           <h3>Prepare a help request</h3>
-          <p>This stays in your browser. TechBridge does not receive or store it. Copy it and send it to your helper using a contact method you already trust.</p>
+          <p>Describe the problem, then copy the message and send it to someone you trust. TechBridge does not receive or store it.</p>
           <div class="request-fields">
-            <input id="help-name" autocomplete="name" maxlength="80" placeholder="Your name (optional)" aria-label="Your name, optional">
-            <textarea id="help-issue" maxlength="500" placeholder="What do you need help with? Do not include passwords, sign-in codes, or private information." aria-label="Describe the issue"></textarea>
+            <textarea id="help-issue" maxlength="500" placeholder="What do you need help with? Don’t include passwords or sign-in codes." aria-label="Describe the issue"></textarea>
           </div>
-          <div class="help-actions"><button id="copy-request" type="button">Copy request</button><span class="help-status" id="request-status" role="status" aria-live="polite"></span></div>
+          <div class="help-actions"><button id="copy-request" type="button">Copy message</button><span class="help-status" id="request-status" role="status" aria-live="polite"></span></div>
           <textarea id="request-fallback" class="request-fallback" aria-label="Prepared help request" readonly hidden></textarea>
         </div>
         <div class="help-card">
@@ -208,18 +207,17 @@
     search.addEventListener('input', refresh);
     region.addEventListener('change', refresh);
     document.querySelector('#copy-request').addEventListener('click', async () => {
-      const name = document.querySelector('#help-name').value.trim();
       const issue = document.querySelector('#help-issue').value.trim();
       if (!issue) {
-        document.querySelector('#request-status').textContent = 'Add a short description first.';
+        document.querySelector('#request-status').textContent = 'Describe the problem first.';
         document.querySelector('#help-issue').focus();
         return;
       }
-      const request = `TechBridge help request\n${name ? `Name: ${name}\n` : ''}What I need help with: ${issue}\n\nI would like to arrange a Quick Assist session. I will review and approve any screen sharing or control request.`;
+      const request = `Hi, I could use help with: ${issue}\nCould we connect using Quick Assist?`;
       const status = document.querySelector('#request-status');
       try {
         await navigator.clipboard.writeText(request);
-        status.textContent = 'Copied. Send it to your trusted helper.';
+        status.textContent = 'Copied. Paste it into a message to your helper.';
       } catch {
         const fallback = document.querySelector('#request-fallback');
         fallback.value = request;
