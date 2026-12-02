@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "TechBridge Remote PC Support",
+  "short_name": "TechBridge",
+  "description": "Friendly Windows PC support by email and consent-based remote assistance.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f8f6",
+  "theme_color": "#123a4d",
+  "icons": [{ "src": "/icons/techbridge.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
