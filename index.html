@@ -185,3 +185,22 @@
   </script>
 </body>
 </html>
+
+
+<script>
+  const firstFaq = document.querySelector('#faq-title + .grid .card');
+  if (firstFaq) {
+    firstFaq.querySelector('h3').textContent = 'When will I hear back?';
+    firstFaq.querySelector('p').innerHTML = 'TechBridge will reply by email with next steps. If you don’t hear back, follow up at <a href="mailto:holtdiagnostics@gmail.com">holtdiagnostics@gmail.com</a>. Remote help is arranged only if you agree.';
+  }
+  const remoteStep = document.querySelectorAll('.step')[3];
+  if (remoteStep) {
+    remoteStep.querySelector('h3').textContent = 'Remote help by agreement';
+    remoteStep.querySelector('p').textContent = 'If a session would help, TechBridge will guide you through QuickSupport. You approve any connection and can end it at any time.';
+  }
+  const quickLink = document.querySelector('aside a[href*="teamviewer.com"]');
+  if (quickLink) quickLink.closest('p').insertAdjacentHTML('afterend', '<details class="quick-guide"><summary>QuickSupport: 3 simple steps</summary><ol><li>Open it only for a session you arranged with TechBridge.</li><li>Share its connection details privately with TechBridge.</li><li>Approve the connection, then close QuickSupport when finished.</li></ol></details>');
+  const compactStyle = document.createElement('style');
+  compactStyle.textContent = 'a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.quick-guide{margin-top:12px;padding:12px 14px;border:1px solid #dce7e3;border-radius:12px;background:#fff}.quick-guide summary{color:#087d78;font-weight:700;cursor:pointer}.quick-guide ol{margin:9px 0 0;padding-left:20px;color:#607386;font-size:13px}@media(max-width:720px){.request{gap:18px;padding:19px}.field{margin-top:12px}}';
+  document.head.append(compactStyle);
+</script>
