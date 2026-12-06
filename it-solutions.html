@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123a4d">
+  <meta name="description" content="TechBridge IT Solutions offers practical computer help for home users and small businesses.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/techbridge.svg" type="image/svg+xml">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+      });
+    }
+  </script>
+  <title>IT Solutions | TechBridge</title>
+  <style>
+    :root { color-scheme:light; --bg:#f4f8f6; --line:#dce7e3; --text:#172c45; --muted:#5e7082; --cyan:#087d78; --lime:#d5f66a; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 80% 0,#e0f3ed 0,transparent 35%),var(--bg); color:var(--text); font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:var(--cyan); }
+    a:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    .shell { max-width:1120px; margin:auto; padding:28px 24px 56px; }
+    header { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:34px; padding:14px 19px; border:1px solid rgba(16,35,61,.08); border-radius:17px; background:#fff; box-shadow:0 8px 25px rgba(16,35,61,.055); }
+    .brand { display:flex; align-items:center; gap:12px; color:var(--text); font-weight:750; letter-spacing:.02em; text-decoration:none; }
+    .logo { display:grid; place-items:center; width:42px; height:42px; border:1px solid #246d6d; border-radius:13px; color:#b9f168; background:#123a4d; font-size:20px; }
+    .brand small { display:block; color:#6a7b8c; font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; }
+    .nav-links { display:flex; align-items:center; gap:10px; }
+    .top-link { display:inline-block; padding:10px 15px; border-radius:999px; color:#fff; background:#133650; font-size:13px; font-weight:700; text-decoration:none; }
+    .top-link[aria-current="page"] { color:#17324c; background:var(--lime); }
+    .hero { position:relative; isolation:isolate; overflow:hidden; margin-bottom:54px; padding:clamp(34px,7vw,72px); border-radius:26px; background:radial-gradient(ellipse at 82% 50%,rgba(31,125,123,.42),transparent 35%),linear-gradient(120deg,#10233d,#173e56); box-shadow:0 22px 48px rgba(16,35,61,.16); }
+    .hero::after { position:absolute; z-index:-1; top:-120px; right:-80px; width:380px; height:380px; border:1px solid rgba(186,241,213,.22); border-radius:50%; box-shadow:0 0 0 35px rgba(186,241,213,.045),0 0 0 75px rgba(186,241,213,.025); content:""; }
+    .eyebrow { color:var(--lime); font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { max-width:760px; margin:10px 0 16px; color:#fff; font-size:clamp(40px,6vw,68px); line-height:1.04; letter-spacing:-.05em; }
+    h2 { margin:0 0 10px; color:#142f49; font-size:clamp(26px,3.4vw,34px); letter-spacing:-.025em; }
+    h3 { margin:0 0 8px; color:#142f49; font-size:18px; }
+    .intro { max-width:690px; margin:0; color:#d3e0e9; font-size:18px; }
+    .button { display:inline-block; margin-top:22px; padding:12px 18px; border-radius:999px; color:#17324c; background:var(--lime); font-weight:750; text-decoration:none; }
+    .section { margin-top:52px; }
+    .section-intro { max-width:720px; margin:0; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; margin-top:18px; }
+    .card { min-height:150px; padding:23px; border:1px solid #e1eae6; border-radius:18px; background:#fff; box-shadow:0 8px 22px rgba(16,35,61,.045); }
+    .card p { margin:0; color:#607386; }
+    .price-note { margin-top:16px; padding:18px 20px; border:1px solid #d3e8dd; border-radius:15px; background:linear-gradient(135deg,#e4f5ec,#edf5f7); color:#405970; }
+    .steps { margin:18px 0 0; padding-left:1.4rem; color:#607386; }
+    .steps li { margin:9px 0; padding-left:4px; }
+    footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:#738394; font-size:12px; }
+    @media(max-width:720px) { .shell { padding:22px 16px 40px; } header { align-items:flex-start; flex-direction:column; margin-bottom:24px; padding:12px 14px; } .nav-links { flex-wrap:wrap; } .hero { margin-bottom:42px; padding:36px 24px; border-radius:21px; } .hero::after { top:-90px; right:-220px; } .grid { grid-template-columns:1fr; gap:12px; } .card { min-height:0; } .section { margin-top:42px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <a class="brand" href="/" aria-label="TechBridge home"><span class="logo" aria-hidden="true">↗</span><span>TechBridge<small>Technology Made Simple</small></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="top-link" href="/">Home</a>
+        <a class="top-link" href="/it-solutions.html" aria-current="page">IT Solutions</a>
+        <a class="top-link" href="mailto:holtdiagnostics@gmail.com">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow">TechBridge IT Solutions</div>
+      <h1 id="hero-title">Practical computer help for home and small business.</h1>
+      <p class="intro">Friendly support for common Windows computer problems, software setup, and everyday small-business technology needs.</p>
+      <a class="button" href="mailto:holtdiagnostics@gmail.com?subject=TechBridge%20IT%20support%20request">Request Support</a>
+    </section>
+
+    <section class="section" aria-labelledby="services-title">
+      <h2 id="services-title">How TechBridge can help</h2>
+      <p class="section-intro">Start with a clear description of what you need. We’ll discuss the next step and any proposed scope before work begins.</p>
+      <div class="grid">
+        <article class="card"><h3>Remote troubleshooting</h3><p>Work through common Windows, software, email, printer, and connectivity issues. A remote session is arranged only when appropriate and with your approval.</p></article>
+        <article class="card"><h3>Computer setup and maintenance</h3><p>Get help setting up a Windows PC, installing software, applying updates, and reviewing everyday performance concerns.</p></article>
+        <article class="card"><h3>Home computer support</h3><p>Get straightforward guidance for personal computer problems and questions, explained in clear language.</p></article>
+        <article class="card"><h3>Small-business IT support</h3><p>Discuss help for employee computers, common business software, printers, and routine technology issues.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="plans-title">
+      <h2 id="plans-title">One-time help and ongoing support</h2>
+      <div class="grid">
+        <article class="card"><h3>One-time support</h3><p>For a specific troubleshooting, setup, or maintenance request. The scope and price are discussed with you before work starts.</p></article>
+        <article class="card"><h3>Monthly business plans</h3><p>For small businesses interested in an ongoing support relationship. We’ll discuss your needs and prepare a proposed plan for your review.</p></article>
+      </div>
+      <p class="price-note"><strong>Pricing:</strong> Contact TechBridge for a written quote or monthly plan proposal. No price or recurring commitment is established on this page.</p>
+    </section>
+
+    <section class="section" aria-labelledby="request-title">
+      <h2 id="request-title">Request support</h2>
+      <ol class="steps">
+        <li>Email a short description of the computer issue and your availability. Do not include passwords or sign-in codes.</li>
+        <li>TechBridge will discuss the proposed work and price with you before starting.</li>
+        <li>If remote support is appropriate, you approve the connection and can end the session at any time.</li>
+      </ol>
+      <a class="button" href="mailto:holtdiagnostics@gmail.com?subject=TechBridge%20IT%20support%20request">Email TechBridge</a>
+    </section>
+
+    <footer>TechBridge · Windows PC and small-business IT support · Remote sessions only with your approval.</footer>
+  </main>
+</body>
+</html>
