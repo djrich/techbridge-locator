@@ -79,7 +79,7 @@
       <div class="grid">
         <article class="card"><h3>Practical troubleshooting</h3><p>Describe what is happening and get help focused on your Windows PC issue.</p></article>
         <article class="card"><h3>Help by email</h3><p>Send a short request to TechBridge. You review the email draft before choosing to send it.</p></article>
-        <article class="card"><h3>Remote help by agreement</h3><p>If a live session makes sense, TechBridge can arrange TeamViewer QuickSupport with your permission.</p></article>
+        <article class="card"><h3>Remote help by agreement</h3><p>If a live session makes sense, TechBridge can arrange AnyDesk with your permission.</p></article>
       </div>
     </section>
 
@@ -89,7 +89,7 @@
         <article class="step"><h3>Tell us what’s wrong</h3><p>Write a brief description. Leave out passwords, sign-in codes, and other private information.</p></article>
         <article class="step"><h3>Send an email request</h3><p>The button below opens a draft addressed to TechBridge. Check it and send it from your email app.</p></article>
         <article class="step"><h3>Agree on the next step</h3><p>TechBridge can reply by email and arrange a time if remote assistance would help.</p></article>
-        <article class="step"><h3>Approve any connection</h3><p>Download and open TeamViewer QuickSupport only when TechBridge asks you to. Share its connection details only with the person helping you, then approve the session. You can end it at any time.</p></article>
+        <article class="step"><h3>Approve any connection</h3><p>Download and open AnyDesk only when TechBridge asks you to. Share its connection details only with the person helping you, then approve the session. You can end it at any time.</p></article>
       </div>
     </section>
 
@@ -120,8 +120,8 @@
             <div class="contact-label">TechBridge support email</div>
             <a class="email" href="mailto:holtdiagnostics@gmail.com">holtdiagnostics@gmail.com</a>
           </div>
-          <p class="privacy">This page only prepares an email draft and does not send or store your request. Review and send the draft from your email app. TechBridge can confirm receipt only after you send it. Only open QuickSupport for a session you arranged with someone you trust. Never share its connection details publicly, and end the session when help is finished.</p>
-          <p><a href="https://www.teamviewer.com/en-us/solutions/use-cases/quicksupport/" target="_blank" rel="noopener noreferrer">Get TeamViewer QuickSupport ↗</a></p>
+          <p class="privacy">This page only prepares an email draft and does not send or store your request. Review and send the draft from your email app. TechBridge can confirm receipt only after you send it. Only open AnyDesk for a session you arranged with someone you trust. Never share your AnyDesk ID publicly, and end the session when help is finished.</p>
+          <p><a href="https://www.teamviewer.com/en-us/solutions/use-cases/AnyDesk/" target="_blank" rel="noopener noreferrer">Download AnyDesk for Windows ↗</a></p>
         </aside>
       </div>
     </section>
@@ -197,10 +197,10 @@
   const remoteStep = document.querySelectorAll('.step')[3];
   if (remoteStep) {
     remoteStep.querySelector('h3').textContent = 'Remote help by agreement';
-    remoteStep.querySelector('p').textContent = 'If a session would help, TechBridge will guide you through QuickSupport. You approve any connection and can end it at any time.';
+    remoteStep.querySelector('p').textContent = 'If a session would help, TechBridge will guide you through AnyDesk. You approve any connection and can end it at any time.';
   }
-  const quickLink = document.querySelector('aside a[href*="teamviewer.com"]');
-  if (quickLink) quickLink.closest('p').insertAdjacentHTML('afterend', '<details class="quick-guide"><summary>QuickSupport: 3 simple steps</summary><ol><li>Open it only for a session you arranged with TechBridge.</li><li>Share its connection details privately with TechBridge.</li><li>Approve the connection, then close QuickSupport when finished.</li></ol></details>');
+  const quickLink = document.querySelector('aside a[href*="anydesk.com"]');
+  if (quickLink) quickLink.closest('p').insertAdjacentHTML('afterend', '<details class="quick-guide"><summary>AnyDesk: 3 simple steps</summary><ol><li>Open it only for a session you arranged with TechBridge.</li><li>Share your AnyDesk ID privately with TechBridge.</li><li>Approve the connection, then close AnyDesk when finished.</li></ol></details>');
   const compactStyle = document.createElement('style');
   compactStyle.textContent = 'a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.quick-guide{margin-top:12px;padding:12px 14px;border:1px solid #dce7e3;border-radius:12px;background:#fff}.quick-guide summary{color:#087d78;font-weight:700;cursor:pointer}.quick-guide ol{margin:9px 0 0;padding-left:20px;color:#607386;font-size:13px}@media(max-width:720px){.request{gap:18px;padding:19px}.field{margin-top:12px}}';
   document.head.append(compactStyle);
