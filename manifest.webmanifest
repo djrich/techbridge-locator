@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "TechBridge Remote PC Support",
+  "name": "TechBridge AI & Technology Solutions",
   "short_name": "TechBridge",
-  "description": "Friendly Windows PC support by email and consent-based remote assistance.",
+  "description": "Practical AI, emerging technology, productivity ideas, and PC support.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
