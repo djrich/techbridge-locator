@@ -56,21 +56,55 @@
     .privacy { margin-top:14px; color:var(--muted); font-size:13px; }
     footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:#8496af; font-size:12px; }
     @media(max-width:720px) { .shell{padding:22px 16px 40px} header{margin-bottom:52px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.request{grid-template-columns:1fr} }
-  /* Friendly visual refresh */ :root { color-scheme:light; --bg:#f4f8f6; --panel:#fff; --line:#dce7e3; --text:#172c45; --muted:#5e7082; --cyan:#087d78; --green:#16885c; } body { background:radial-gradient(ellipse at 80% 0,#e0f3ed 0,transparent 35%),var(--bg); color:var(--text); } .shell { max-width:1120px; } header { position:relative; z-index:2; margin-bottom:34px; padding:14px 19px; border:1px solid rgba(16,35,61,.08); border-radius:17px; background:#fff; box-shadow:0 8px 25px rgba(16,35,61,.055); } .logo { color:#b9f168; border-color:#246d6d; background:#123a4d; } .brand small { color:#6a7b8c; } a { color:var(--cyan); } .top-link { padding:10px 15px; border:0; border-radius:999px; color:#fff; background:#133650; font-weight:700; } header .install-button { margin-top:0; } .top-link:hover { background:#1c4d65; } .hero { position:relative; isolation:isolate; overflow:hidden; max-width:none; min-height:330px; margin-bottom:62px; padding:54px clamp(28px,7vw,78px); border-radius:26px; background:radial-gradient(ellipse at 82% 50%,rgba(31,125,123,.42),transparent 35%),linear-gradient(120deg,#10233d,#173e56); box-shadow:0 22px 48px rgba(16,35,61,.16); } .hero::after { position:absolute; z-index:-1; top:-120px; right:-80px; width:380px; height:380px; border:1px solid rgba(186,241,213,.22); border-radius:50%; box-shadow:0 0 0 35px rgba(186,241,213,.045),0 0 0 75px rgba(186,241,213,.025); content:""; } .eyebrow { color:#d5f66a; } h1 { max-width:710px; color:#fff; font-size:clamp(40px,6vw,68px); } .intro { max-width:680px; color:#d3e0e9; } h2 { color:#142f49; font-size:clamp(26px,3.4vw,34px); } h3 { color:#142f49; } .section { margin-top:58px; } .section-intro,.card p { color:#607386; } .grid { gap:17px; } .card { position:relative; min-height:175px; padding:23px; border-color:#e1eae6; border-radius:18px; background:#fff; box-shadow:0 8px 22px rgba(16,35,61,.045); transition:transform .18s,box-shadow .18s; } .card:hover { transform:translateY(-4px); box-shadow:0 17px 34px rgba(16,35,61,.10); } .card h3 { margin-top:20px; } .grid { counter-reset:offer; } .card { counter-increment:offer; } .card::before { position:absolute; top:18px; left:22px; color:#087d78; font-size:10px; font-weight:850; letter-spacing:.12em; content:"0" counter(offer) " / SUPPORT"; } .steps { gap:14px; } .step { padding:20px 20px 20px 62px; border-color:#dce7e3; border-radius:17px; background:rgba(255,255,255,.84); } .step::before { top:19px; left:18px; width:31px; height:31px; border-radius:11px; color:#17324c; background:#d5f66a; font-size:12px; } .step p { color:#607386; } .request { border-color:#d3e8dd; border-radius:22px; background:linear-gradient(135deg,#e4f5ec,#edf5f7); } .request label,.request label strong { color:#17324c; } input,textarea { border-color:#d8e4e0; border-radius:12px; background:#fff; color:#172c45; } input::placeholder,textarea::placeholder { color:#8291a0; } button { border:0; border-radius:999px; background:#d5f66a; color:#17324c; padding:12px 18px; box-shadow:0 6px 16px rgba(90,120,24,.12); } button:hover { background:#c6ec51; } .contact { border-color:#e0e9e5; border-radius:13px; background:#fff; } .contact-label,.privacy { color:#607386; } .email { color:#087d78; } footer { color:#738394; border-color:#dce7e3; } @media(max-width:720px) { header { margin-bottom:24px; padding:12px 14px; } .hero { min-height:0; padding:36px 24px; border-radius:21px; } .hero::after { top:-90px; right:-220px; } .grid { gap:12px; } .card { min-height:0; } .card h3 { margin-top:18px; } .section { margin-top:46px; } .request { padding:19px; } } </style>
+  /* Friendly visual refresh */ :root { color-scheme:light; --bg:#f4f8f6; --panel:#fff; --line:#dce7e3; --text:#172c45; --muted:#5e7082; --cyan:#087d78; --green:#16885c; } body { background:radial-gradient(ellipse at 80% 0,#e0f3ed 0,transparent 35%),var(--bg); color:var(--text); } .shell { max-width:1120px; } header { position:relative; z-index:2; margin-bottom:34px; padding:14px 19px; border:1px solid rgba(16,35,61,.08); border-radius:17px; background:#fff; box-shadow:0 8px 25px rgba(16,35,61,.055); } .logo { color:#b9f168; border-color:#246d6d; background:#123a4d; } .brand small { color:#6a7b8c; } a { color:var(--cyan); } .top-link { padding:10px 15px; border:0; border-radius:999px; color:#fff; background:#133650; font-weight:700; } header .install-button { margin-top:0; } .top-link:hover { background:#1c4d65; } .hero { position:relative; isolation:isolate; overflow:hidden; max-width:none; min-height:330px; margin-bottom:62px; padding:54px clamp(28px,7vw,78px); border-radius:26px; background:radial-gradient(ellipse at 82% 50%,rgba(31,125,123,.42),transparent 35%),linear-gradient(120deg,#10233d,#173e56); box-shadow:0 22px 48px rgba(16,35,61,.16); } .hero::after { position:absolute; z-index:-1; top:-120px; right:-80px; width:380px; height:380px; border:1px solid rgba(186,241,213,.22); border-radius:50%; box-shadow:0 0 0 35px rgba(186,241,213,.045),0 0 0 75px rgba(186,241,213,.025); content:""; } .eyebrow { color:#d5f66a; } h1 { max-width:710px; color:#fff; font-size:clamp(40px,6vw,68px); } .intro { max-width:680px; color:#d3e0e9; } h2 { color:#142f49; font-size:clamp(26px,3.4vw,34px); } h3 { color:#142f49; } .section { margin-top:58px; } .section-intro,.card p { color:#607386; } .grid { gap:17px; } .card { position:relative; min-height:175px; padding:23px; border-color:#e1eae6; border-radius:18px; background:#fff; box-shadow:0 8px 22px rgba(16,35,61,.045); transition:transform .18s,box-shadow .18s; } .card:hover { transform:translateY(-4px); box-shadow:0 17px 34px rgba(16,35,61,.10); } .card h3 { margin-top:20px; } .grid { counter-reset:offer; } .card { counter-increment:offer; } .card::before { position:absolute; top:18px; left:22px; color:#087d78; font-size:10px; font-weight:850; letter-spacing:.12em; content:"0" counter(offer) " / SUPPORT"; } .steps { gap:14px; } .step { padding:20px 20px 20px 62px; border-color:#dce7e3; border-radius:17px; background:rgba(255,255,255,.84); } .step::before { top:19px; left:18px; width:31px; height:31px; border-radius:11px; color:#17324c; background:#d5f66a; font-size:12px; } .step p { color:#607386; } .request { border-color:#d3e8dd; border-radius:22px; background:linear-gradient(135deg,#e4f5ec,#edf5f7); } .request label,.request label strong { color:#17324c; } input,textarea { border-color:#d8e4e0; border-radius:12px; background:#fff; color:#172c45; } input::placeholder,textarea::placeholder { color:#8291a0; } button { border:0; border-radius:999px; background:#d5f66a; color:#17324c; padding:12px 18px; box-shadow:0 6px 16px rgba(90,120,24,.12); } button:hover { background:#c6ec51; } .contact { border-color:#e0e9e5; border-radius:13px; background:#fff; } .contact-label,.privacy { color:#607386; } .email { color:#087d78; } footer { color:#738394; border-color:#dce7e3; } @media(max-width:720px) { header { margin-bottom:24px; padding:12px 14px; } .hero { min-height:0; padding:36px 24px; border-radius:21px; } .hero::after { top:-90px; right:-220px; } .grid { gap:12px; } .card { min-height:0; } .card h3 { margin-top:18px; } .section { margin-top:46px; } .request { padding:19px; } }   .site-header { margin-bottom:24px; }
+  .brand { text-decoration:none; }
+  .nav { display:flex; align-items:center; gap:12px; }
+  .nav>a { color:#d5e1eb; text-decoration:none; font-size:13px; font-weight:700; }
+  .nav>a:hover { color:#d5f66a; }
+  .nav .nav-cta { color:#17324c; background:#d5f66a; }
+  .hero { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr); align-items:center; gap:32px; }
+  .hero-copy-wrap { position:relative; z-index:1; }
+  .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px; }
+  .hero-primary,.hero-secondary { display:inline-flex; min-height:46px; align-items:center; justify-content:center; gap:8px; padding:0 17px; border-radius:999px; font-size:13px; font-weight:800; text-decoration:none; }
+  .hero-primary { color:#17324c; background:#d5f66a; }
+  .hero-primary:hover { background:#c6ec51; }
+  .hero-secondary { border:1px solid rgba(255,255,255,.32); color:#fff; background:rgba(255,255,255,.05); }
+  .hero-secondary:hover { background:rgba(255,255,255,.12); }
+  .hero-note { margin-top:18px; color:#c5d7df; font-size:12px; }
+  .visual { position:relative; display:grid; min-height:300px; place-items:center; }
+  .visual-orbit { position:absolute; width:242px; height:242px; border:1px solid rgba(186,241,213,.25); border-radius:50%; box-shadow:0 0 0 29px rgba(186,241,213,.04),0 0 0 58px rgba(186,241,213,.025); }
+  .bridge-icon { position:absolute; display:grid; width:126px; height:126px; place-items:center; transform:rotate(-7deg); border:1px solid rgba(186,241,213,.36); border-radius:35px; color:#d5f66a; background:linear-gradient(145deg,rgba(186,241,213,.17),rgba(186,241,213,.04)); font-size:76px; }
+  .support-card { position:absolute; top:4px; right:-2px; display:grid; gap:8px; width:210px; padding:15px; transform:rotate(2deg); border:1px solid rgba(255,255,255,.55); border-radius:16px; color:#172c45; background:#fff; box-shadow:0 20px 48px rgba(2,14,28,.25); font-size:10px; }
+  .support-card strong { padding-bottom:8px; border-bottom:1px solid #e6efeb; font-size:12px; }
+  .floating-tag { position:absolute; bottom:4px; left:-4px; padding:10px 13px; border:1px solid rgba(255,255,255,.4); border-radius:12px; color:#fff; background:rgba(17,47,66,.86); font-size:11px; font-weight:750; }
+  .hero-primary:focus-visible,.hero-secondary:focus-visible { outline:3px solid #99dfc5; outline-offset:3px; }
+  @media(max-width:720px) { .site-header{flex-wrap:wrap;gap:12px;padding:12px 14px}.nav{gap:8px}.nav>a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;gap:16px;padding:36px 24px}.hero .visual{min-height:250px}.support-card{right:0}.floating-tag{left:0} }
+</style>
 </head>
 <body>
   <main class="shell">
-    <header>
-      <div class="brand"><div class="logo" aria-hidden="true">↗</div><div>TechBridge<small>Remote PC support</small></div></div>
-      <a class="top-link" href="/it-solutions.html">IT Solutions</a>
-      <button class="top-link install-button" id="install-app" type="button">Install TechBridge</button>
-      <a class="top-link" href="mailto:holtdiagnostics@gmail.com">Contact TechBridge</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="TechBridge home"><span class="logo" aria-hidden="true">↗</span><span>TechBridge<small>Friendly PC support</small></span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a><a href="/it-solutions.html">IT Solutions</a>
+        <button class="top-link install-button" id="install-app" type="button">Install app</button>
+        <a class="top-link nav-cta" href="mailto:holtdiagnostics@gmail.com">Contact TechBridge</a>
+      </nav>
     </header>
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="eyebrow">Friendly Windows help</div>
-      <h1 id="hero-title">Your bridge to a solution</h1>
-      <p class="intro">TechBridge helps people work through Windows PC problems with clear guidance by email and, when useful, a remote session that you approve.</p>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy-wrap">
+        <div class="eyebrow">A calmer way to solve tech trouble</div>
+        <h1 id="hero-title">Your PC problem, made a little simpler.</h1>
+        <p class="intro">Friendly Windows help starts with a clear conversation. Tell TechBridge what’s going on and get practical next steps by email or an approved AnyDesk session.</p>
+        <div class="hero-actions"><a class="hero-primary" href="#request-help">Tell us what’s wrong <span aria-hidden="true">→</span></a><a class="hero-secondary" href="mailto:holtdiagnostics@gmail.com">Email TechBridge</a></div>
+        <div class="hero-note">No remote connection without your approval.</div>
+      </div>
+      <div class="visual" role="img" aria-label="Illustration of the TechBridge support process">
+        <div class="visual-orbit"></div><div class="bridge-icon" aria-hidden="true">↗</div>
+        <div class="support-card" aria-hidden="true"><strong>Your support plan</strong><span>✓ &nbsp; Describe the issue</span><span>✓ &nbsp; Get clear next steps</span><span>3 &nbsp; Connect only if you agree</span></div>
+        <div class="floating-tag" aria-hidden="true">✓ &nbsp; You stay in control</div>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="about-title">
@@ -83,7 +117,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="steps-title">
+    <section class="section" id="how-it-works" aria-labelledby="steps-title">
       <h2 id="steps-title">How it works</h2>
       <div class="steps">
         <article class="step"><h3>Tell us what’s wrong</h3><p>Write a brief description. Leave out passwords, sign-in codes, and other private information.</p></article>
@@ -93,7 +127,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="request-title">
+    <section class="section" id="request-help" aria-labelledby="request-title">
       <h2 id="request-title">Request help</h2>
       <p class="section-intro">Share a few details so TechBridge can follow up and suggest next steps.</p>
       <div class="request">
@@ -205,3 +239,4 @@
   compactStyle.textContent = 'a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.quick-guide{margin-top:12px;padding:12px 14px;border:1px solid #dce7e3;border-radius:12px;background:#fff}.quick-guide summary{color:#087d78;font-weight:700;cursor:pointer}.quick-guide ol{margin:9px 0 0;padding-left:20px;color:#607386;font-size:13px}@media(max-width:720px){.request{gap:18px;padding:19px}.field{margin-top:12px}}';
   document.head.append(compactStyle);
 </script>
+
